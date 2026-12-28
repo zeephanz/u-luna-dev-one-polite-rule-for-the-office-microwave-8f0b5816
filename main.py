@@ -1,15 +1,18 @@
+"""One polite rule for the shared office microwave."""
+
 import os
 
 LINE = (
-    "A gentle request: if you stop at 0:01, please press clear — "
-    "the next lunch deserves a welcome, not your cliffhanger."
+    "Dear colleague, please collect your lunch at the first beep \u2014 "
+    "by the third, your soup is chairing a queue meeting nobody called."
 )
 
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(LINE + "\n")
+    print(LINE)
 
 
 if __name__ == "__main__":
